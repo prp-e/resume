@@ -74,6 +74,8 @@ a:hover { color: var(--accent-hover); }
   justify-content: center;
 }
 
+.home img { filter: invert(1); }
+
 .section-nav {
   display: flex;
   gap: clamp(.85rem, 2.5vw, 2rem);
