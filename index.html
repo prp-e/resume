@@ -9,35 +9,13 @@
   <script src="print.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="frame">
-      <nav class="toolbar" aria-label="Résumé">
-        <a class="wordmark" href="#top">Haghiri<span>.</span></a>
-        <a class="work-link" href="#work">Selected work</a>
-        <button id="print" type="button" hidden>Print / Save as PDF</button>
-      </nav>
-      <div class="hero" id="top">
-        <div class="identity">
-          <p class="role">AI Engineer &amp; Technical Founder</p>
-          <h1>Muhammadreza<br> Haghiri<span>.</span></h1>
-          <p class="motto">From silicon to intelligence.</p>
-        </div>
-        <svg class="circuit" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <path d="M16 0H0V16" stroke="#fff" opacity=".14"/>
-            </pattern>
-          </defs>
-          <rect width="320" height="320" fill="url(#grid)"/>
-          <path d="M0 64h64l48 48M0 160h112m0 32H64l-32 32H0m64 96v-47l48-49m48 96V208m48 0 48 48h64m-112-96h112M208 112l48-48h64M160 112V0M96 0v48l32 32m96-80v48l-32 32" stroke="#e9a1b4" stroke-width="1.5"/>
-          <rect x="112" y="112" width="96" height="96" fill="#5c2038" stroke="#ffd6e1" stroke-width="2"/>
-          <rect x="128" y="128" width="64" height="64" stroke="#e9a1b4"/>
-          <path d="M145 174v-28l15 15 15-15v28" stroke="#ffd6e1" stroke-width="2"/>
-          <circle cx="64" cy="64" r="5" fill="#ffd6e1"/>
-          <circle cx="256" cy="64" r="5" fill="#ffd6e1"/>
-          <circle cx="256" cy="256" r="5" fill="#ffd6e1"/>
-          <circle cx="64" cy="192" r="5" fill="#ffd6e1"/>
-        </svg>
+  <a class="skip" href="#content">Skip to résumé</a>
+  <div class="layout">
+    <header class="profile">
+      <div class="profile-header">
+        <h1>Muhammadreza Haghiri</h1>
+        <p class="role">AI Engineer &amp; Technical Founder</p>
+        <p class="motto">From silicon to intelligence.</p>
       </div>
       <address class="contact">
         <a href="mailto:haghiri75@gmail.com">haghiri75@gmail.com</a>
@@ -47,14 +25,20 @@
         <a href="https://github.com/prp-e">github.com/prp-e</a>
         <a href="https://ir.linkedin.com/in/haghiri75">LinkedIn</a>
       </address>
-    </div>
-  </header>
-  <main class="frame resume" id="work">
-    <section class="summary" aria-label="Professional summary">
-      <p>I build at the layer where the hard problem lives. With Jabir Technologies, that meant experimenting with processor design and language runtimes. With Mann-E, it meant taking generative image models into a product people could use. With MaralGPT, it meant making Persian a first-class target for language model development. Across those projects, I work from first principles, publish the technical work, and turn experiments into tools others can build on.</p>
-    </section>
-    <div class="columns">
-      <section class="primary" aria-labelledby="experience">
+      <button id="print" type="button" hidden>Print / Save as PDF</button>
+    </header>
+    <main id="content">
+      <nav class="section-nav" aria-label="Résumé sections">
+        <a href="#experience">Experience</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#projects">Projects</a>
+        <a href="#volunteering">Volunteering</a>
+      </nav>
+      <section class="summary" aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p>I build at the layer where the hard problem lives. With Jabir Technologies, that meant experimenting with processor design and language runtimes. With Mann-E, it meant taking generative image models into a product people could use. With MaralGPT, it meant making Persian a first-class target for language model development. Across those projects, I work from first principles, publish the technical work, and turn experiments into tools others can build on.</p>
+      </section>
+      <section aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
         <article>
           <h3><a href="https://haghiri75.com/en/2024/11/">ARMo</a></h3>
@@ -79,7 +63,7 @@
           <p class="detail">Video Game Sound Engineer · 2017</p>
         </article>
       </section>
-      <section class="primary" aria-labelledby="ventures">
+      <section aria-labelledby="ventures">
         <h2 id="ventures">Ventures</h2>
         <article>
           <h3><a href="https://mann-e.com/about/">Mann-E</a></h3>
@@ -107,69 +91,67 @@
           <p>A Persian typography initiative with public typeface releases, including Normal Sans.</p>
         </article>
       </section>
-      <div class="secondary">
-        <section aria-labelledby="projects">
-          <h2 id="projects">Selected projects</h2>
-          <article>
-            <h3><a href="https://github.com/prp-e/persian_ocr_project">Persian OCR</a></h3>
-            <p>Open-source optical character recognition for Persian text.</p>
-          </article>
-          <article>
-            <h3><a href="https://github.com/prp-e/modal_flux_lora_toolbox">FLUX LoRA Toolbox</a></h3>
-            <p>Tools for training FLUX LoRAs on Modal.</p>
-          </article>
-          <article>
-            <h3><a href="https://github.com/prp-e/serverless-agents">Serverless Agents</a></h3>
-            <p>Tools for building AI agents on serverless infrastructure.</p>
-          </article>
-          <article>
-            <h3><a href="https://github.com/prp-e/openjepa">OpenJEPA</a></h3>
-            <p>Open-source experiments with joint-embedding predictive architectures.</p>
-          </article>
-          <article>
-            <h3><a href="https://github.com/JabirTech/J4">J4 Processor</a></h3>
-            <p>Experimental 4-bit processor design.</p>
-          </article>
-          <article>
-            <h3><a href="https://github.com/AzadQalam/normal-sans">Normal Sans</a></h3>
-            <p>Open Persian typeface drawing on Vazir and Estedad.</p>
-          </article>
-        </section>
-        <section aria-labelledby="volunteering">
-          <h2 id="volunteering">Volunteering</h2>
-          <article>
-            <h3>Head of the Board of Mentors</h3>
-            <p class="detail">Central Tehran Branch Computer Association · 2016–2017</p>
-          </article>
-          <article>
-            <h3>Teaching Assistant, Logic Circuits</h3>
-            <p class="detail">Islamic Azad University, Central Tehran Branch · 2017</p>
-          </article>
-          <article>
-            <h3>OpenStreetMap Developer</h3>
-            <p class="detail">OpenStreetMap · Started 2016</p>
-          </article>
-        </section>
-        <section aria-labelledby="education">
-          <h2 id="education">Education</h2>
-          <h3>Islamic Azad University</h3>
-          <p class="detail">Central Tehran Branch · 2013–2017</p>
-          <p>Computer Association and IEEE Student Branch.</p>
-        </section>
-        <section aria-labelledby="practice">
-          <h2 id="practice">Technical practice</h2>
-          <p>Generative image models, LoRA fine-tuning, Persian NLP, computer vision, processor design, and language implementation.</p>
-        </section>
-        <section aria-labelledby="writing">
-          <h2 id="writing">Writing</h2>
-          <ul>
-            <li><a href="https://haghiri75.com/en/">A Beautiful Mind</a>, English technical writing</li>
-            <li><a href="https://github.com/prp-e/rubybook-fa">Ruby programming tutorial</a> in Persian</li>
-            <li><a href="https://github.com/prp-e/micro-controller-design/releases/tag/1.0">Computer Architecture and Organization</a>, self-published</li>
-          </ul>
-        </section>
-      </div>
-    </div>
-  </main>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        <article>
+          <h3><a href="https://github.com/prp-e/persian_ocr_project">Persian OCR</a></h3>
+          <p>Open-source optical character recognition for Persian text.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/prp-e/modal_flux_lora_toolbox">FLUX LoRA Toolbox</a></h3>
+          <p>Tools for training FLUX LoRAs on Modal.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/prp-e/serverless-agents">Serverless Agents</a></h3>
+          <p>Tools for building AI agents on serverless infrastructure.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/prp-e/openjepa">OpenJEPA</a></h3>
+          <p>Open-source experiments with joint-embedding predictive architectures.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/JabirTech/J4">J4 Processor</a></h3>
+          <p>Experimental 4-bit processor design.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/AzadQalam/normal-sans">Normal Sans</a></h3>
+          <p>Open Persian typeface drawing on Vazir and Estedad.</p>
+        </article>
+      </section>
+      <section aria-labelledby="volunteering">
+        <h2 id="volunteering">Volunteering</h2>
+        <article>
+          <h3>Head of the Board of Mentors</h3>
+          <p class="detail">Central Tehran Branch Computer Association · 2016–2017</p>
+        </article>
+        <article>
+          <h3>Teaching Assistant, Logic Circuits</h3>
+          <p class="detail">Islamic Azad University, Central Tehran Branch · 2017</p>
+        </article>
+        <article>
+          <h3>OpenStreetMap Developer</h3>
+          <p class="detail">OpenStreetMap · Started 2016</p>
+        </article>
+      </section>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <h3>Islamic Azad University</h3>
+        <p class="detail">Central Tehran Branch · 2013–2017</p>
+        <p>Computer Association and IEEE Student Branch.</p>
+      </section>
+      <section aria-labelledby="practice">
+        <h2 id="practice">Technical practice</h2>
+        <p>Generative image models, LoRA fine-tuning, Persian NLP, computer vision, processor design, and language implementation.</p>
+      </section>
+      <section aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <ul>
+          <li><a href="https://haghiri75.com/en/">A Beautiful Mind</a>, English technical writing</li>
+          <li><a href="https://github.com/prp-e/rubybook-fa">Ruby programming tutorial</a> in Persian</li>
+          <li><a href="https://github.com/prp-e/micro-controller-design/releases/tag/1.0">Computer Architecture and Organization</a>, self-published</li>
+        </ul>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
