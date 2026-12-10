@@ -208,6 +208,8 @@ h1 span { display: inline-block; }
   line-height: 1.53;
 }
 
+.summary p + p { margin-top: .55rem; }
+
 .contact {
   grid-column: 1 / -1;
   display: flex;
@@ -486,6 +488,7 @@ article > p { margin-top: .35rem; }
   .summary { margin-top: 2mm; }
   .summary h2 { font-size: 10pt; margin-bottom: .6mm; break-after: avoid; }
   .summary p { max-width: none; font-size: 10pt; line-height: inherit; }
+  .summary p + p { margin-top: .8mm; }
   .contact { display: flex; gap: 0 3mm; margin-top: 2mm; padding-top: 1mm; font-size: 8.5pt; }
   .contact a { min-height: 0; font-size: inherit; }
   .resume-section { display: block; padding-block: 1.5mm; }
