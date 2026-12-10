@@ -1,12 +1,13 @@
 const root = document.documentElement;
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 const themeKey = 'resume-theme';
-const themes = ['light', 'dark', 'dim'];
+const themes = ['light', 'dark', 'lights-out'];
 
 let preference;
 try {
   const savedTheme = window.localStorage.getItem(themeKey);
-  if (themes.includes(savedTheme)) preference = savedTheme;
+  if (savedTheme === 'dim') preference = 'lights-out';
+  else if (themes.includes(savedTheme)) preference = savedTheme;
 } catch {
   // A preference can still be selected for this page.
 }
@@ -26,7 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateControls() {
     const theme = root.dataset.theme;
     appearance.querySelector(`input[value="${theme}"]`).checked = true;
-    download.href = theme === 'light' ? pdfPath : pdfPath.replace(/\.pdf$/, `-${theme}.pdf`);
+    const fileTheme = theme === 'lights-out' ? 'dim' : theme;
+    download.href = theme === 'light' ? pdfPath : pdfPath.replace(/\.pdf$/, `-${fileTheme}.pdf`);
+    download.download = theme === 'lights-out' ? pdfPath.replace(/\.pdf$/, '-lights-out.pdf') : '';
   }
 
   updateControls();
