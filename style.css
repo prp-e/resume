@@ -149,22 +149,23 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 .pdf-action span { font-size: 1.125rem; line-height: 1; }
 
 .hero {
-  margin-top: clamp(1.75rem, 4vw, 3.75rem);
-  padding-inline: var(--content-inset);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 16vw, 12rem);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  row-gap: 1.15rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.75rem, 3.3vw, 2.5rem) clamp(2rem, 4.5vw, 3.75rem) 1rem;
+  border-radius: 1.5rem;
+  background: var(--blue-wash);
 }
 
-.identity {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(6.75rem, 13vw, 10.5rem);
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-}
+.identity { display: contents; }
 
 h1 {
-  font-size: clamp(2.75rem, 5vw, 4.375rem);
+  font-size: clamp(2.75rem, 4.8vw, 4.125rem);
   font-weight: 670;
-  line-height: 1.02;
-  letter-spacing: -.046em;
+  line-height: .99;
+  letter-spacing: -.055em;
 }
 
 h1 span { display: inline-block; }
@@ -189,7 +190,8 @@ h1 span { display: inline-block; }
 }
 
 .portrait {
-  display: block;
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
@@ -197,63 +199,44 @@ h1 span { display: inline-block; }
   border-radius: .95rem;
 }
 
-.profile-details {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-  margin-top: 1.65rem;
-  padding-top: 1.3rem;
-  border-top: 1px solid var(--line);
-}
-
+.summary { grid-column: 1; }
 .summary h2 {
-  margin-bottom: .45rem;
-  font-size: .9375rem;
+  margin-bottom: .15rem;
+  font-size: .875rem;
   font-weight: 680;
 }
 
 .summary p {
-  max-width: 68ch;
-  font-size: .975rem;
-  line-height: 1.6;
-}
-
-.summary p:first-of-type {
   max-width: 64ch;
-  font: 1.125rem/1.53 Georgia, serif;
+  font-size: .975rem;
+  line-height: 1.53;
 }
 
 .summary p + p { margin-top: .55rem; }
 
 .contact {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .1rem .85rem;
-  padding: .55rem .85rem;
-  border-radius: .85rem;
-  background: var(--blue-wash);
-  font: 530 .8125rem/1.35 system-ui, sans-serif;
+  gap: .15rem 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: .55rem;
+  font: 500 .875rem/1.35 system-ui, sans-serif;
 }
 
 .contact a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .contact a:hover { color: var(--accent); }
 
-@media screen and (min-width: 54.01rem) {
-  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact a:first-child { grid-column: 1 / -1; }
-}
-
 .resume {
-  margin-top: clamp(1.85rem, 4vw, 3.35rem);
+  margin-top: 2.5rem;
   padding-inline: var(--content-inset);
 }
 
@@ -420,7 +403,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
 @media (max-width: 54rem) {
   :root { --content-inset: 0rem; }
   .frame { width: calc(100% - 2.5rem); }
-  .profile-details { grid-template-columns: 1fr; gap: .9rem; }
+  .hero { column-gap: 1.5rem; }
   .resume-section {
     grid-template-columns: 1fr;
     row-gap: 1.35rem;
@@ -430,10 +413,6 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .featured-grid { grid-template-columns: 1fr; gap: .85rem; }
   .featured-grid article { gap: .35rem; }
   .featured-grid h3 { font-size: 1.25rem; }
-}
-
-@media screen and (min-width: 40.01rem) and (max-width: 54rem) {
-  .contact { display: grid; grid-template-columns: repeat(4, max-content); }
 }
 
 @media (max-width: 40rem) {
@@ -450,25 +429,41 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
     flex-wrap: wrap;
     font-size: .8125rem;
   }
-  .hero { margin-top: 1.25rem; }
-  .identity {
-    grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 21vw, 6rem);
-    gap: .75rem;
+  .hero {
+    display: block;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 1.15rem;
   }
-  .portrait { border-radius: .7rem; }
-  h1 { font-size: clamp(1.65rem, 7.25vw, 2.7rem); }
+  .identity {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3.35rem, 19.5vw, 6.25rem);
+    gap: .75rem;
+    align-items: start;
+  }
+  .portrait { grid-area: auto; border-radius: .65rem; }
+  h1 { font-size: clamp(1.6rem, 7.25vw, 2.7rem); }
   .role { margin-top: .55rem; }
-  .profile-details { margin-top: 1rem; padding-top: .8rem; }
-  .summary p { font-size: .9375rem; }
-  .summary p:first-of-type { font-size: 1.0625rem; }
-  .contact { padding: .12rem .65rem; }
-  .resume { margin-top: 1.65rem; }
+  .summary { margin-top: .9rem; }
+  .summary p { font-size: .925rem; }
+  .contact {
+    margin-top: .9rem;
+    column-gap: .8rem;
+    font-size: .8rem;
+  }
+  .contact a { min-height: 2.75rem; }
+  .resume { margin-top: 1.4rem; }
   .resume-section { padding-block: 1.35rem; }
 }
 
 @media (max-width: 32rem) {
   .entry-heading { display: block; }
   .projects, .skills-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 21rem) {
+  .identity { gap: .6rem; }
+  .hero { padding-inline: 1rem; }
 }
 
 @page {
@@ -498,12 +493,11 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .role { margin-top: 1.5mm; font-size: 12pt; }
   .motto { margin-top: .8mm; font-size: 9pt; }
   .portrait { width: 17mm; border-radius: 2mm; }
-  .profile-details { display: block; margin: 0; padding: 0; border: 0; }
   .summary { margin-top: 2mm; }
   .summary h2 { font-size: 10pt; margin-bottom: .6mm; break-after: avoid; }
-  .summary p, .summary p:first-of-type { max-width: none; font: inherit; }
+  .summary p { max-width: none; font-size: 10pt; line-height: inherit; }
   .summary p + p { margin-top: .8mm; }
-  .contact { gap: 0 3mm; margin-top: 2mm; padding: 1mm 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: 8.5pt; font-weight: 500; }
+  .contact { display: flex; gap: 0 3mm; margin-top: 2mm; padding-top: 1mm; font-size: 8.5pt; }
   .contact a { min-height: 0; font-size: inherit; }
   .resume-section { display: block; padding-block: 1.5mm; }
   .resume-section[aria-labelledby="ventures"] { break-before: page; }
