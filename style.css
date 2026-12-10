@@ -289,6 +289,10 @@ h1 span { display: block; }
 
 .contact-links { list-style: none; padding: 0; }
 
+.contact-messengers { display: flex; gap: .35rem; }
+.contact-messengers a { justify-content: center; min-inline-size: 2.75rem; }
+.contact-messengers a:hover { background: var(--paper); border-radius: .55rem; }
+
 .contact a {
   display: flex;
   align-items: center;
@@ -569,7 +573,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   :root[data-theme="dark"] body { page: resume-dark; }
   :root[data-theme="dim"] body { page: resume-dim; }
   .frame, .resume { width: auto; margin: 0; padding: 0; }
-  .topbar, .skip, .footer { display: none; }
+  .topbar, .skip, .footer, .contact-messengers { display: none; }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 43mm;
