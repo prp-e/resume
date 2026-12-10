@@ -169,3 +169,37 @@ ul { padding-left: 1.2em; }
   .detail { font-size: 9pt; }
   section[aria-labelledby="projects"] { break-before: page; }
 }
+
+.portrait {
+  display: block;
+  width: min(100%, 10rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffffff80;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 46rem) {
+  .portrait { width: clamp(5rem, 19vw, 8rem); margin: 0; }
+  .profile-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .3rem .85rem;
+    align-items: center;
+  }
+  .portrait { grid-row: span 3; }
+  .profile-header h1 { font-size: clamp(1.35rem, 5vw, 2rem); overflow-wrap: anywhere; }
+  .profile-header p { margin: 0; }
+}
+
+@media print {
+  .portrait {
+    width: 18mm;
+    margin: 0 0 2mm 4mm;
+    float: right;
+    border: 0;
+  }
+  .profile-header { display: flow-root; }
+}
