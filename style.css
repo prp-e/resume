@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --body-font: system-ui, sans-serif;
+  --body-font: Ubuntu, system-ui, sans-serif;
   --ink: #162538;
   --muted: #4c5c6e;
   --accent: #214e9d;
@@ -48,6 +48,27 @@
   --control-line: #697483;
   --paper: #000;
   --logo-filter: none;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("assets/ubuntu-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("assets/ubuntu-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("assets/ubuntu-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
@@ -547,7 +568,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
     content: counter(page) " / " counter(pages);
     direction: ltr;
     color: #4c5c6e;
-    font: 8pt Arial, sans-serif;
+    font: 8pt var(--body-font);
   }
 }
 
@@ -565,7 +586,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   :root {
     color: var(--ink);
     background: var(--paper);
-    font: 10pt/1.27 Arial, sans-serif;
+    font: 10pt/1.27 var(--body-font);
     scroll-padding-top: 0;
     print-color-adjust: exact;
   }
