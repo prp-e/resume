@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const appearance = document.querySelector('.theme-options');
   const download = document.querySelector('.pdf-action');
   const pdfPath = download.getAttribute('href');
+  const language = document.querySelector('.language-switch');
 
   function updateControls() {
     const theme = root.dataset.theme;
@@ -48,4 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
     updateControls();
   });
 
+  function preserveSection() {
+    const destination = new URL(language.href);
+    destination.hash = window.location.hash;
+    language.href = destination.href;
+  }
+
+  preserveSection();
+  window.addEventListener('hashchange', preserveSection);
 });

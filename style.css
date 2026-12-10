@@ -50,6 +50,16 @@
   --logo-filter: none;
 }
 
+@font-face {
+  font-family: Vazirmatn;
+  src: url("assets/vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root:lang(fa) { --body-font: Vazirmatn, Tahoma, sans-serif; }
+:lang(fa) .profile-main, :lang(fa) .contact { direction: rtl; }
+
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; }
 
@@ -98,7 +108,7 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
   min-height: 4.25rem;
 }
 
-.home, .section-nav a, .pdf-action {
+.home, .section-nav a, .pdf-action, .language-switch {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -179,6 +189,14 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
   z-index: 1;
 }
 
+.language-switch {
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  border-radius: .55rem;
+  font: 1.2rem/1 system-ui, sans-serif;
+}
+
+.language-switch:hover { background: var(--blue-wash); }
 
 .pdf-action {
   gap: .55rem;
@@ -222,6 +240,7 @@ h1 {
 h1 span { display: inline-block; }
 
 h1 span { display: block; }
+:lang(fa) h1 { letter-spacing: 0; line-height: 1.16; }
 
 .role {
   margin-top: 1rem;
@@ -546,6 +565,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
     scroll-padding-top: 0;
     print-color-adjust: exact;
   }
+  :root:lang(fa) { font: 9.5pt/1.28 var(--body-font); }
   :root[data-theme="dark"] body { page: resume-dark; }
   :root[data-theme="dim"] body { page: resume-dim; }
   .frame, .resume { width: auto; margin: 0; padding: 0; }
@@ -560,6 +580,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   }
   .profile-main { display: contents; }
   .identity { grid-area: 1 / 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 3mm; }
+  :lang(fa) .identity, :lang(fa) .summary { direction: rtl; }
   h1 { font-size: 21pt; letter-spacing: -.045em; }
   h1 span { display: inline; }
   .role { margin-top: 1mm; font-size: 10pt; }
