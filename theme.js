@@ -1,13 +1,14 @@
 const root = document.documentElement;
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 const themeKey = 'resume-theme';
+const themes = ['light', 'dark', 'dim'];
 
 let preference;
 try {
   const savedTheme = window.localStorage.getItem(themeKey);
-  if (savedTheme === 'light' || savedTheme === 'dark') preference = savedTheme;
+  if (themes.includes(savedTheme)) preference = savedTheme;
 } catch {
-  // The toggle still works for the current page if storage is unavailable.
+  // A preference can still be selected for this page.
 }
 
 function applyTheme() {
@@ -17,19 +18,23 @@ function applyTheme() {
 applyTheme();
 
 document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.querySelector('.theme-toggle');
+  const appearance = document.querySelector('.theme-options');
+  const download = document.querySelector('.pdf-action');
+  const pdfPath = download.getAttribute('href');
 
-  function updateToggle() {
-    toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  function updateControls() {
+    const theme = root.dataset.theme;
+    appearance.querySelector(`input[value="${theme}"]`).checked = true;
+    download.href = theme === 'light' ? pdfPath : pdfPath.replace(/\.pdf$/, `-${theme}.pdf`);
   }
 
-  updateToggle();
-  toggle.hidden = false;
+  updateControls();
+  appearance.hidden = false;
 
-  toggle.addEventListener('click', () => {
-    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  appearance.addEventListener('change', (event) => {
+    preference = event.target.value;
     applyTheme();
-    updateToggle();
+    updateControls();
 
     try {
       window.localStorage.setItem(themeKey, preference);
@@ -40,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   systemTheme.addEventListener('change', () => {
     applyTheme();
-    updateToggle();
+    updateControls();
   });
+
 });
