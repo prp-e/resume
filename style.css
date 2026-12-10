@@ -253,6 +253,16 @@ h1 span { display: inline-block; }
 
 .entries { min-width: 0; }
 
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 2rem;
+  margin: 0;
+}
+
+.skills-grid dt { font-weight: 680; }
+.skills-grid dd { margin: .2rem 0 0; color: var(--muted); }
+
 .entry-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -395,7 +405,7 @@ article > p { margin-top: .35rem; }
 
 @media (max-width: 32rem) {
   .entry-heading { display: block; }
-  .projects { grid-template-columns: 1fr; }
+  .projects, .skills-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 21rem) {
@@ -435,7 +445,7 @@ article > p { margin-top: .35rem; }
   .summary p { max-width: none; font-size: 10pt; line-height: inherit; }
   .contact { display: flex; gap: 0 3mm; margin-top: 2mm; padding-top: 1mm; font-size: 8.5pt; }
   .contact a { min-height: 0; font-size: inherit; }
-  .resume-section { display: block; padding-block: 2mm; }
+  .resume-section { display: block; padding-block: 1.5mm; }
   .resume-section[aria-labelledby="ventures"] { break-before: page; }
   .featured { padding-block: 2mm; border-top: 1px solid var(--line); }
   .featured > h2 { margin-bottom: 1mm; font-size: 15pt; break-after: avoid; }
@@ -449,17 +459,20 @@ article > p { margin-top: .35rem; }
   .resume-section > h2 { margin-bottom: 2mm; font-size: 15pt; break-after: avoid; }
   h3 { font-size: 10.5pt; }
   article { break-inside: avoid; }
-  article + article { margin-top: 1.5mm; padding-top: 1.5mm; }
+  article + article { margin-top: 1.15mm; padding-top: 1.15mm; }
+  section[aria-labelledby="experience"] article + article { margin-top: .5mm; padding-top: .75mm; }
+  section[aria-labelledby="experience"] .entry-heading {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    column-gap: 2mm;
+  }
+  section[aria-labelledby="experience"] .detail { grid-area: 1 / 2; }
+  section[aria-labelledby="experience"] .date { grid-area: 1 / 3; }
   .entry-heading { display: grid; }
   article > p { margin-top: .55mm; }
   .detail, .date, .skills { font-size: 9pt; }
   .projects { display: block; columns: 2; column-gap: 6mm; }
   .projects article { padding: 0 0 1.5mm; border: 0; }
-  .closing {
-    display: grid;
-    grid-template-columns: .85fr 1fr;
-    column-gap: 6mm;
-    break-inside: avoid;
-  }
+  .skills-grid { grid-template-columns: 1fr 1fr; gap: .85mm 6mm; break-inside: avoid; font-size: 9.5pt; }
+  .skills-grid dd { margin-top: .25mm; }
   .entries li + li { margin-top: .65mm; }
 }
