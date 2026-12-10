@@ -8,16 +8,34 @@
   <link rel="stylesheet" href="style.css">
   <script src="print.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#content">Skip to résumé</a>
-  <div class="layout">
-    <header class="profile">
-      <div class="profile-header">
+  <header class="topbar">
+    <div class="topbar-inner frame">
+      <a class="home" href="#top">Résumé</a>
+      <nav class="section-nav" aria-label="Résumé sections">
+        <a href="#ventures">Ventures</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#volunteering">Volunteering</a>
+      </nav>
+      <button class="pdf-action" id="print" type="button" hidden>Print / Save as PDF</button>
+    </div>
+  </header>
+  <main class="frame" id="content" tabindex="-1">
+    <div class="hero">
+      <div class="identity">
+        <div>
+          <h1>Muhammadreza <span>Haghiri</span></h1>
+          <p class="role">AI Engineer &amp; Technical Founder</p>
+          <p class="motto">From silicon to intelligence.</p>
+        </div>
         <img class="portrait" src="portrait.jpg" width="640" height="640" alt="Portrait of Muhammadreza Haghiri">
-        <h1>Muhammadreza Haghiri</h1>
-        <p class="role">AI Engineer &amp; Technical Founder</p>
-        <p class="motto">From silicon to intelligence.</p>
       </div>
+      <section class="summary" aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p>I build at the layer where the hard problem lives. With Jabir Technologies, that meant experimenting with processor design and language runtimes. With <a href="#mann-e">Mann-E</a>, it meant taking generative image models into a product people could use. With <a href="#maralgpt">MaralGPT</a>, it meant making Persian a first-class target for language model development. Across those projects, I work from first principles, publish the technical work, and turn experiments into tools others can build on.</p>
+      </section>
       <address class="contact">
         <a href="mailto:haghiri75@gmail.com">haghiri75@gmail.com</a>
         <a href="tel:+989371476602">+98 937 147 6602</a>
@@ -26,153 +44,203 @@
         <a href="https://github.com/prp-e">github.com/prp-e</a>
         <a href="https://ir.linkedin.com/in/haghiri75">LinkedIn</a>
       </address>
-      <button id="print" type="button" hidden>Print / Save as PDF</button>
-    </header>
-    <main id="content">
-      <nav class="section-nav" aria-label="Résumé sections">
-        <a href="#experience">Experience</a>
-        <a href="#ventures">Ventures</a>
-        <a href="#projects">Projects</a>
-        <a href="#volunteering">Volunteering</a>
-      </nav>
-      <section class="summary" aria-labelledby="about">
-        <h2 id="about">About</h2>
-        <p>I build at the layer where the hard problem lives. With Jabir Technologies, that meant experimenting with processor design and language runtimes. With Mann-E, it meant taking generative image models into a product people could use. With MaralGPT, it meant making Persian a first-class target for language model development. Across those projects, I work from first principles, publish the technical work, and turn experiments into tools others can build on.</p>
-      </section>
-      <section aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        <article>
-          <h3>Miniature Game Studio</h3>
-          <p class="detail">Video Game Sound Engineer · 2017</p>
-          <p class="detail"><strong>Skills</strong> · Unity, C#, music composition, sound and audio engineering</p>
-        </article>
-        <article>
-          <h3>Mapna Pars</h3>
-          <p class="detail">IT Intern · 2017–2018</p>
-          <p>Completed an IT internship at a power plant.</p>
-          <p class="detail"><strong>Skills</strong> · Windows Server, LDAP, networking (Network+ fundamentals)</p>
-        </article>
-        <article>
-          <h3>Batna</h3>
-          <p class="detail">Operating System and GNU/Linux Specialist · 2019–2021</p>
-          <p class="detail"><strong>Skills</strong> · Debian-based operating system development, enterprise infrastructure customization with free and open-source software</p>
-        </article>
-        <article>
-          <h3>E-Seminar</h3>
-          <p class="detail">Backend Developer · 2021</p>
-          <p class="detail"><strong>Skills</strong> · PHP, Laravel, MySQL database management, Django</p>
-        </article>
-        <article>
-          <h3><a href="https://haghiri75.com/en/2024/11/">ARMo</a></h3>
-          <p class="detail">Co-founder · 2021–2023</p>
-          <p>Co-founded an augmented reality startup.</p>
-          <p class="detail"><strong>Skills</strong> · C#, AR/VR engines, JavaScript, Django</p>
-        </article>
-      </section>
-      <section aria-labelledby="ventures">
+    </div>
+    <div class="resume">
+      <section class="resume-section" aria-labelledby="ventures">
         <h2 id="ventures">Ventures</h2>
-        <article>
-          <h3><a href="https://github.com/Haurvacoin">Haurva Protocol</a></h3>
-          <p class="detail">Decentralized finance · Public repositories from 2026</p>
-          <p>Built smart contracts, a token minting tool, and an oracle for a decentralized finance protocol.</p>
-          <p class="detail"><strong>Skills</strong> · Smart contract development, token minting, oracle development</p>
-        </article>
-        <article>
-          <h3><a href="https://haghiri75.com/en/maralgpt-mythos-9b-just-released-and-this-is-why-im-proud-of-my-project/">MaralGPT</a></h3>
-          <p class="detail">Creator · Language models · First release December 2023</p>
-          <p>Started Maral as a Persian-focused language model and released further work under the MaralGPT name, including Mythos in 2026.</p>
-          <p class="detail"><strong>Skills</strong> · Persian NLP, language model development, model releases</p>
-        </article>
-        <article>
-          <h3><a href="https://mann-e.com/about/">Mann-E</a></h3>
-          <p class="detail">Founder · Generative AI · Founded March 2023</p>
-          <p>Launched a generative AI platform for images, video, and 3D assets. Developed image model fine-tunes and LoRAs across Stable Diffusion and FLUX. The consumer product closed in December 2025, and Mann-E continued with research and business-facing services.</p>
-          <p class="detail"><strong>Skills</strong> · Generative AI product development, Stable Diffusion, FLUX, LoRA fine-tuning</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/AzadQalam">Azadqalam</a></h3>
-          <p class="detail">Persian web fonts · Started 2019</p>
-          <p>Built a Google Fonts–style API for Persian web fonts, so developers could embed openly licensed Persian typefaces in their websites.</p>
-          <p class="detail"><strong>Skills</strong> · Font API development, CSS web fonts, open-source font distribution</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/StrongPC">StrongPC Research Group</a></h3>
-          <p class="detail">Founder · LadyBug Systems · Public repositories from 2016</p>
-          <p>Started a computer architecture research group as a university student, exploring MIPS, Arm, and RISC-V.</p>
-          <p class="detail"><strong>Skills</strong> · Computer architecture research, MIPS, Arm, RISC-V</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/JabirTech">Jabir Technologies</a></h3>
-          <p class="detail">Open-source systems · Early 2010s</p>
-          <p>Developed low-level projects spanning experimental processor design and programming languages, including the <a href="https://github.com/JabirTech/J4">J4 processor</a> and <a href="https://github.com/JabirTech/Jypsy">Jypsy Lisp implementation</a>.</p>
-          <p class="detail"><strong>Skills</strong> · Systems programming, processor design, Lisp implementation</p>
-        </article>
+        <div class="entries">
+          <article>
+            <header class="entry-heading">
+              <h3><a href="https://github.com/Haurvacoin">Haurva Protocol</a></h3>
+              <p class="detail">Decentralized finance</p>
+              <p class="date">Public repositories from 2026</p>
+            </header>
+            <p>Built smart contracts, a token minting tool, and an oracle for a decentralized finance protocol.</p>
+            <p class="skills"><strong>Skills</strong> · Smart contract development, token minting, oracle development</p>
+          </article>
+          <article id="maralgpt">
+            <header class="entry-heading">
+              <h3><a href="https://haghiri75.com/en/maralgpt-mythos-9b-just-released-and-this-is-why-im-proud-of-my-project/">MaralGPT</a></h3>
+              <p class="detail">Creator · Language models</p>
+              <p class="date">First release December 2023</p>
+            </header>
+            <p>Started Maral as a Persian-focused language model and released further work under the MaralGPT name, including Mythos in 2026.</p>
+            <p class="skills"><strong>Skills</strong> · Persian NLP, language model development, model releases</p>
+          </article>
+          <article id="mann-e">
+            <header class="entry-heading">
+              <h3><a href="https://mann-e.com/about/">Mann-E</a></h3>
+              <p class="detail">Founder · Generative AI</p>
+              <p class="date">Founded March 2023</p>
+            </header>
+            <p>Launched a generative AI platform for images, video, and 3D assets. Developed image model fine-tunes and LoRAs across Stable Diffusion and FLUX. The consumer product closed in December 2025, and Mann-E continued with research and business-facing services.</p>
+            <p class="skills"><strong>Skills</strong> · Generative AI product development, Stable Diffusion, FLUX, LoRA fine-tuning</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3><a href="https://github.com/AzadQalam">Azadqalam</a></h3>
+              <p class="detail">Persian web fonts</p>
+              <p class="date">Started 2019</p>
+            </header>
+            <p>Built a Google Fonts–style API for Persian web fonts, so developers could embed openly licensed Persian typefaces in their websites.</p>
+            <p class="skills"><strong>Skills</strong> · Font API development, CSS web fonts, open-source font distribution</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3><a href="https://github.com/StrongPC">StrongPC Research Group</a></h3>
+              <p class="detail">Founder · LadyBug Systems</p>
+              <p class="date">Public repositories from 2016</p>
+            </header>
+            <p>Started a computer architecture research group as a university student, exploring MIPS, Arm, and RISC-V.</p>
+            <p class="skills"><strong>Skills</strong> · Computer architecture research, MIPS, Arm, RISC-V</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3><a href="https://github.com/JabirTech">Jabir Technologies</a></h3>
+              <p class="detail">Open-source systems</p>
+              <p class="date">Early 2010s</p>
+            </header>
+            <p>Developed low-level projects spanning experimental processor design and programming languages, including the <a href="https://github.com/JabirTech/J4">J4 processor</a> and <a href="https://github.com/JabirTech/Jypsy">Jypsy Lisp implementation</a>.</p>
+            <p class="skills"><strong>Skills</strong> · Systems programming, processor design, Lisp implementation</p>
+          </article>
+        </div>
       </section>
-      <section aria-labelledby="projects">
+      <section class="resume-section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="entries">
+          <article>
+            <header class="entry-heading">
+              <h3><a href="https://haghiri75.com/en/2024/11/">ARMo</a></h3>
+              <p class="detail">Co-founder</p>
+              <p class="date">2021–2023</p>
+            </header>
+            <p>Co-founded an augmented reality startup.</p>
+            <p class="skills"><strong>Skills</strong> · C#, AR/VR engines, JavaScript, Django</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>E-Seminar</h3>
+              <p class="detail">Backend Developer</p>
+              <p class="date">2021</p>
+            </header>
+            <p class="skills"><strong>Skills</strong> · PHP, Laravel, MySQL database management, Django</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>Batna</h3>
+              <p class="detail">Operating System and GNU/Linux Specialist</p>
+              <p class="date">2019–2021</p>
+            </header>
+            <p class="skills"><strong>Skills</strong> · Debian-based operating system development, enterprise infrastructure customization with free and open-source software</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>Mapna Pars</h3>
+              <p class="detail">IT Intern</p>
+              <p class="date">2017–2018</p>
+            </header>
+            <p>Completed an IT internship at a power plant.</p>
+            <p class="skills"><strong>Skills</strong> · Windows Server, LDAP, networking (Network+ fundamentals)</p>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>Miniature Game Studio</h3>
+              <p class="detail">Video Game Sound Engineer</p>
+              <p class="date">2017</p>
+            </header>
+            <p class="skills"><strong>Skills</strong> · Unity, C#, music composition, sound and audio engineering</p>
+          </article>
+        </div>
+      </section>
+      <section class="resume-section" aria-labelledby="projects">
         <h2 id="projects">Selected projects</h2>
-        <article>
-          <h3><a href="https://github.com/prp-e/persian_ocr_project">Persian OCR</a></h3>
-          <p>Open-source optical character recognition for Persian text.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/prp-e/modal_flux_lora_toolbox">FLUX LoRA Toolbox</a></h3>
-          <p>Tools for training FLUX LoRAs on Modal.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/prp-e/serverless-agents">Serverless Agents</a></h3>
-          <p>Tools for building AI agents on serverless infrastructure.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/prp-e/openjepa">OpenJEPA</a></h3>
-          <p>Open-source experiments with joint-embedding predictive architectures.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/JabirTech/J4">J4 Processor</a></h3>
-          <p>Experimental 4-bit processor design.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/StrongPC/ladybugcpu">LadyBug CPU</a></h3>
-          <p>Experimental CPU designs published by StrongPC Research Group.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/AzadQalam/normal-sans">Normal Sans</a></h3>
-          <p>Open Persian typeface drawing on Vazir and Estedad.</p>
-        </article>
+        <div class="entries projects">
+          <article>
+            <h3><a href="https://github.com/prp-e/persian_ocr_project">Persian OCR</a></h3>
+            <p>Open-source optical character recognition for Persian text.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/prp-e/modal_flux_lora_toolbox">FLUX LoRA Toolbox</a></h3>
+            <p>Tools for training FLUX LoRAs on Modal.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/prp-e/serverless-agents">Serverless Agents</a></h3>
+            <p>Tools for building AI agents on serverless infrastructure.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/prp-e/openjepa">OpenJEPA</a></h3>
+            <p>Open-source experiments with joint-embedding predictive architectures.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/JabirTech/J4">J4 Processor</a></h3>
+            <p>Experimental 4-bit processor design.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/StrongPC/ladybugcpu">LadyBug CPU</a></h3>
+            <p>Experimental CPU designs published by StrongPC Research Group.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/AzadQalam/normal-sans">Normal Sans</a></h3>
+            <p>Open Persian typeface drawing on Vazir and Estedad.</p>
+          </article>
+        </div>
       </section>
-      <section aria-labelledby="volunteering">
+      <section class="resume-section" aria-labelledby="volunteering">
         <h2 id="volunteering">Volunteering</h2>
-        <article>
-          <h3>Head of the Board of Mentors</h3>
-          <p class="detail">Central Tehran Branch Computer Association · 2016–2017</p>
-        </article>
-        <article>
-          <h3>Teaching Assistant, Logic Circuits</h3>
-          <p class="detail">Islamic Azad University, Central Tehran Branch · 2017</p>
-        </article>
-        <article>
-          <h3>OpenStreetMap Developer</h3>
-          <p class="detail">OpenStreetMap · Started 2016</p>
-        </article>
+        <div class="entries">
+          <article>
+            <header class="entry-heading">
+              <h3>Head of the Board of Mentors</h3>
+              <p class="detail">Central Tehran Branch Computer Association</p>
+              <p class="date">2016–2017</p>
+            </header>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>Teaching Assistant, Logic Circuits</h3>
+              <p class="detail">Islamic Azad University, Central Tehran Branch</p>
+              <p class="date">2017</p>
+            </header>
+          </article>
+          <article>
+            <header class="entry-heading">
+              <h3>OpenStreetMap Developer</h3>
+              <p class="detail">OpenStreetMap</p>
+              <p class="date">Started 2016</p>
+            </header>
+          </article>
+        </div>
       </section>
-      <section aria-labelledby="education">
+      <section class="resume-section" aria-labelledby="education">
         <h2 id="education">Education</h2>
-        <h3>Islamic Azad University</h3>
-        <p class="detail">Central Tehran Branch · 2013–2017</p>
-        <p>Computer Association and IEEE Student Branch.</p>
+        <div class="entries">
+          <h3>Islamic Azad University</h3>
+          <p class="detail">Central Tehran Branch · 2013–2017</p>
+          <p>Computer Association and IEEE Student Branch.</p>
+        </div>
       </section>
-      <section aria-labelledby="practice">
-        <h2 id="practice">Technical practice</h2>
-        <p>Generative image models, LoRA fine-tuning, Persian NLP, computer vision, processor design, and language implementation.</p>
-      </section>
-      <section aria-labelledby="writing">
-        <h2 id="writing">Writing</h2>
-        <ul>
-          <li><a href="https://haghiri75.com/en/">A Beautiful Mind</a>, English technical writing</li>
-          <li><a href="https://github.com/prp-e/rubybook-fa">Ruby programming tutorial</a> in Persian</li>
-          <li><a href="https://github.com/prp-e/micro-controller-design/releases/tag/1.0">Computer Architecture and Organization</a>, self-published</li>
-        </ul>
-      </section>
-    </main>
-  </div>
+      <div class="closing">
+        <section class="resume-section" aria-labelledby="practice">
+          <h2 id="practice">Technical practice</h2>
+          <div class="entries">
+            <p>Generative image models, LoRA fine-tuning, Persian NLP, computer vision, processor design, and language implementation.</p>
+          </div>
+        </section>
+        <section class="resume-section" aria-labelledby="writing">
+          <h2 id="writing">Writing</h2>
+          <div class="entries">
+            <ul>
+              <li><a href="https://haghiri75.com/en/">A Beautiful Mind</a>, English technical writing</li>
+              <li><a href="https://github.com/prp-e/rubybook-fa">Ruby programming tutorial</a> in Persian</li>
+              <li><a href="https://github.com/prp-e/micro-controller-design/releases/tag/1.0">Computer Architecture and Organization</a>, self-published</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="frame footer">
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>
