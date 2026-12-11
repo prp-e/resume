@@ -375,10 +375,6 @@ h1 span { display: block; }
   gap: clamp(.85rem, 1.8vw, 1.4rem);
 }
 
-@media screen and (min-width: 54.01rem) {
-  .featured-grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .featured-grid article {
   display: flex;
   flex-direction: column;
@@ -621,14 +617,14 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   }
   :root, :root[data-theme] {
     color-scheme: light;
-    --body-font: "Source Serif 4", Georgia, serif;
-    --ink: #172642;
-    --muted: #384964;
-    --accent: #214e9d;
-    --accent-hover: #173a78;
-    --line: #bac9df;
+    --body-font: "Source Serif 4", Amiri, Georgia, serif;
+    --ink: #000;
+    --muted: #000;
+    --accent: #000;
+    --accent-hover: #000;
+    --line: #000;
     --paper: #fff;
-    font: 9.5pt/1.27 var(--body-font);
+    font: 10pt/1.36 var(--body-font);
     scroll-padding-top: 0;
   }
   :root:lang(fa) {
@@ -639,17 +635,14 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   p { orphans: 2; widows: 2; }
   .frame, .resume { width: auto; margin: 0; padding: 0; }
   .topbar, .skip, .footer, .contact-shortcuts { display: none; }
+  .portrait, .contact-logo { filter: grayscale(1); }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 63mm;
     gap: 2.5mm 5mm;
     margin: 0;
-    padding: 3mm;
-    border: .6pt solid var(--line);
-    border-radius: 3mm;
-    background: #edf3fc;
-    print-color-adjust: exact;
-    break-inside: avoid;
+    padding: 0 0 3mm;
+    background: none;
   }
   :lang(fa) .hero { direction: rtl; }
   .profile-main { display: contents; }
@@ -660,7 +653,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .role { margin-top: 1.5mm; font-size: 10.5pt; font-weight: 600; }
   .motto { margin-top: .6mm; font-size: 9pt; }
   :lang(en) .motto { font-style: italic; }
-  .portrait { width: 14mm; border-radius: 2mm; }
+  .portrait { width: 14mm; border-radius: 0; }
   .summary {
     grid-area: 2 / 1 / auto / -1;
     margin: 0;
@@ -685,28 +678,24 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5mm; }
   .contact-links li:first-child { grid-column: 1 / -1; }
   .contact a { min-height: 0; gap: .8mm; font-size: inherit; }
-  .contact-links svg, .contact-logo { inline-size: 2.4mm; block-size: 2.4mm; flex: none; }
-  [aria-labelledby="more-contact"] .contact-links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    font-size: 8pt;
-  }
-  [aria-labelledby="more-contact"] .contact-links li:first-child { grid-column: auto; }
-  [aria-labelledby="more-contact"] .contact-links a { min-height: 0; gap: .8mm; }
+  .contact svg, .contact-logo { inline-size: 2.4mm; block-size: 2.4mm; }
   .resume-section { display: block; border-top: .45pt solid var(--line); padding-block: 2.5mm; }
-  :lang(en) .resume-section { padding-block: 1.6mm; }
   .resume-section[aria-labelledby="ventures"] { break-before: page; }
-  .featured { margin-top: 2mm; padding-block: 2mm 3mm; border-top: .45pt solid var(--line); }
+  .featured { padding-block: 2mm 3mm; border-top: .45pt solid var(--line); }
   .summary h2, .resume-section > h2, .featured > h2 {
     font-size: 13.5pt;
     line-height: 1.12;
     letter-spacing: 0;
     break-after: avoid;
   }
-  :is(.summary h2, .resume-section > h2, .featured > h2) { color: var(--accent); }
+  :lang(en) :is(.summary h2, .resume-section > h2, .featured > h2) {
+    font-variant-caps: small-caps;
+    letter-spacing: .045em;
+  }
   .featured > h2 { margin-bottom: 1.4mm; }
   .featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm; }
-  .featured-grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .featured-grid article { display: block; margin: 0; padding: 2mm; border: .45pt solid var(--line); border-radius: 2mm; }
+  .featured-grid article { display: block; margin: 0; padding: 0; border: 0; border-radius: 0; }
+  .featured-grid article + article { border-inline-start: .35pt solid var(--line); padding-inline-start: 2mm; }
   .featured-grid h3 { font-size: 11.5pt; }
   .featured-grid article > p:not(.detail) { margin-top: .7mm; }
   .project-links { gap: 0 3mm; padding-top: .65mm; font-size: 8.5pt; }
