@@ -310,9 +310,27 @@ h1 span { display: block; }
 
 .contact-links { list-style: none; padding: 0; }
 
-.contact-messengers { display: flex; gap: .35rem; }
-.contact-messengers a { justify-content: center; min-inline-size: 2.75rem; }
-.contact-messengers a:hover { background: var(--paper); border-radius: .55rem; }
+.contact-shortcuts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .65rem;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--blue-wash);
+}
+
+.contact-shortcuts a {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: .6rem;
+}
+
+.contact-shortcuts a:hover { background: var(--paper); }
 
 .contact a {
   display: flex;
@@ -324,7 +342,7 @@ h1 span { display: block; }
 
 .contact a:hover { color: var(--accent); }
 .contact bdi { overflow-wrap: anywhere; }
-.contact svg {
+.contact svg, .contact-shortcuts svg {
   flex: 0 0 auto;
   inline-size: 1.15rem;
   block-size: 1.15rem;
@@ -594,7 +612,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   :root[data-theme="dark"] body { page: resume-dark; }
   :root[data-theme="lights-out"] body { page: resume-lights-out; }
   .frame, .resume { width: auto; margin: 0; padding: 0; }
-  .topbar, .skip, .footer, .contact-messengers { display: none; }
+  .topbar, .skip, .footer, .contact-shortcuts { display: none; }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 43mm;
