@@ -20,25 +20,20 @@ applyTheme();
 
 document.addEventListener('DOMContentLoaded', () => {
   const appearance = document.querySelector('.theme-options');
-  const download = document.querySelector('.pdf-action');
-  const pdfPath = download.getAttribute('href');
   const language = document.querySelector('.language-switch');
 
-  function updateControls() {
+  function updateThemeControl() {
     const theme = root.dataset.theme;
     appearance.querySelector(`input[value="${theme}"]`).checked = true;
-    const fileTheme = theme === 'lights-out' ? 'dim' : theme;
-    download.href = theme === 'light' ? pdfPath : pdfPath.replace(/\.pdf$/, `-${fileTheme}.pdf`);
-    download.download = theme === 'lights-out' ? pdfPath.replace(/\.pdf$/, '-lights-out.pdf') : '';
   }
 
-  updateControls();
+  updateThemeControl();
   appearance.hidden = false;
 
   appearance.addEventListener('change', (event) => {
     preference = event.target.value;
     applyTheme();
-    updateControls();
+    updateThemeControl();
 
     try {
       window.localStorage.setItem(themeKey, preference);
@@ -49,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   systemTheme.addEventListener('change', () => {
     applyTheme();
-    updateControls();
+    updateThemeControl();
   });
 
   function preserveSection() {

@@ -584,38 +584,32 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
 @page {
   size: A4;
   margin: 12mm 15mm;
+  background: #fff;
 
   @bottom-right {
     content: counter(page) " / " counter(pages);
     direction: ltr;
-    color: #4c5c6e;
+    color: #000;
     font: 8pt var(--body-font);
   }
 }
 
-@page resume-dark {
-  background: #111822;
-  @bottom-right { color: #b3c2d5; }
-}
-
-@page resume-lights-out {
-  background: #000;
-  @bottom-right { color: #b7bfcc; }
-}
-
 @media print {
-  :root {
-    color: var(--ink);
-    background: var(--paper);
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --ink: #000;
+    --muted: #000;
+    --accent: #000;
+    --accent-hover: #000;
+    --line: #000;
+    --paper: #fff;
     font: 10pt/1.27 var(--body-font);
     scroll-padding-top: 0;
-    print-color-adjust: exact;
   }
   :root:lang(fa) { font: 9.5pt/1.28 var(--body-font); }
-  :root[data-theme="dark"] body { page: resume-dark; }
-  :root[data-theme="lights-out"] body { page: resume-lights-out; }
   .frame, .resume { width: auto; margin: 0; padding: 0; }
   .topbar, .skip, .footer, .contact-shortcuts { display: none; }
+  .portrait, .contact-logo { filter: grayscale(1); }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 43mm;
@@ -639,10 +633,8 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .contact {
     grid-area: 1 / 2;
     border: 0;
-    border-radius: 2mm;
     padding: .65mm 1.5mm;
     margin: 0;
-    background: var(--blue-wash);
     font-size: 8pt;
     line-height: 1.15;
   }
@@ -664,6 +656,7 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .project-links a { min-height: 0; }
   .resume-section > h2 { margin-bottom: 2mm; }
   h3 { font-size: 10.5pt; }
+  h3 a { text-decoration-color: currentColor; }
   article { break-inside: avoid; }
   article + article { margin-top: 1.15mm; padding-top: 1.15mm; }
   section[aria-labelledby="experience"] article + article { margin-top: .5mm; padding-top: .75mm; }
