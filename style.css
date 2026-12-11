@@ -375,6 +375,10 @@ h1 span { display: block; }
   gap: clamp(.85rem, 1.8vw, 1.4rem);
 }
 
+@media screen and (min-width: 54.01rem) {
+  .featured-grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .featured-grid article {
   display: flex;
   flex-direction: column;
