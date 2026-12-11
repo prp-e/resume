@@ -581,6 +581,34 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
   .projects, .skills-grid { grid-template-columns: 1fr; }
 }
 
+@media screen {
+  :root { --blue-wash: #f0f3f8; }
+  :root[data-theme="dark"] { --blue-wash: #1a222e; }
+  :root[data-theme="lights-out"] { --blue-wash: #111418; }
+
+  .role { font-weight: 500; }
+  .contact-shortcuts { background: var(--paper); }
+  .contact a { text-decoration-color: var(--control-line); }
+  .contact a:hover { text-decoration-color: currentColor; }
+
+  .featured-grid article {
+    padding: .95rem 0 .35rem;
+    border: 0;
+    border-top: 1px solid var(--control-line);
+    border-radius: 0;
+  }
+}
+
+@media screen and (min-width: 46.01rem) {
+  .hero { padding-block: clamp(1.5rem, 3vw, 2rem); }
+  .contact a, .project-links a { min-height: 2.25rem; }
+}
+
+@media screen and (min-width: 54.01rem) {
+  :root { --content-inset: clamp(1.25rem, 3.6vw, 3.25rem); }
+  .featured-grid { gap: clamp(1.4rem, 3vw, 2.5rem); }
+}
+
 @page {
   size: A4;
   margin: 12mm 15mm;
