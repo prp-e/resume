@@ -342,10 +342,13 @@ h1 span { display: block; }
 
 .contact a:hover { color: var(--accent); }
 .contact bdi { overflow-wrap: anywhere; }
-.contact svg, .contact-shortcuts svg {
+.contact svg, .contact-shortcuts svg, .contact-logo {
   flex: 0 0 auto;
   inline-size: 1.15rem;
   block-size: 1.15rem;
+}
+.contact-logo { object-fit: contain; }
+.contact svg, .contact-shortcuts svg {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.55;
@@ -641,10 +644,11 @@ article > p { max-inline-size: 72ch; margin-top: .35rem; }
     margin: 0;
     background: var(--blue-wash);
     font-size: 8pt;
+    line-height: 1.15;
   }
   .contact-links { display: block; }
   .contact a { min-height: 0; gap: 1mm; font-size: inherit; }
-  .contact svg { inline-size: 2.7mm; block-size: 2.7mm; }
+  .contact svg, .contact-logo { inline-size: 2.7mm; block-size: 2.7mm; }
   .resume-section { display: block; padding-block: 1.5mm; }
   .resume-section[aria-labelledby="ventures"] { break-before: page; }
   .featured { padding-block: 2mm; border-top: 1px solid var(--line); }
